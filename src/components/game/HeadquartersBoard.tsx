@@ -6,12 +6,14 @@ import {
   Award,
   BookOpen,
   CloudRain,
+  Eye,
   Home,
   RotateCcw,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react";
+import { WhoCanSeeWhatLens } from "./WhoCanSeeWhatLens";
 import {
   getCompletedCount,
   getDetectiveRank,
@@ -45,6 +47,7 @@ export function HeadquartersBoard({
   onOpenCertificate,
 }: Props) {
   const [showNotebook, setShowNotebook] = useState(false);
+  const [showLensModal, setShowLensModal] = useState(false);
 
   const totalScore = getTotalScore(state);
   const completedCount = getCompletedCount(state);
@@ -96,6 +99,14 @@ export function HeadquartersBoard({
                 {state.collectedClues.length}/4 Clues · {totalScore} pts
               </span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setShowLensModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-[#1a1826]/90 px-3 py-1.5 font-mono text-xs font-bold text-amber-200 hover:border-amber-300"
+            >
+              <Eye className="h-3.5 w-3.5" /> Privacy Lens
+            </button>
 
             <button
               type="button"
@@ -271,6 +282,23 @@ export function HeadquartersBoard({
           line={companionLine}
         />
       </div>
+
+      {/* Who Can See What? Privacy Lens Modal from HQ */}
+      {showLensModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => setShowLensModal(false)}
+              className="absolute right-3 top-3 z-10 rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+              aria-label="Close privacy lens"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <WhoCanSeeWhatLens />
+          </div>
+        </div>
+      )}
 
       {/* Detective Notebook Modal (Collected Privacy Lessons) */}
       {showNotebook && (

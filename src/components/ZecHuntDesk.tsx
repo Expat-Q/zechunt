@@ -426,13 +426,6 @@ export function ZecHuntDesk() {
                   )}
                 </div>
 
-                <div className="mt-4 rounded-lg border-l-4 border-amber-700 bg-[#EAE0CE] px-4 py-2.5 text-xs font-semibold text-stone-900">
-                  <span className="font-mono uppercase tracking-wider text-amber-900">
-                    Objective:{" "}
-                  </span>
-                  {activeMission.objective}
-                </div>
-
                 {feedback && (
                   <motion.div
                     initial={{ opacity: 0, y: -6 }}
