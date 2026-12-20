@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply overflow-x-hidden bg-desk-950 text-parchment-100 antialiased;
+  }
+}
+
+.paper-card {
+  background-color: #f4efe6;
+  color: #1c1917;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.stamp-badge {
+  transform: rotate(-4deg);
+  letter-spacing: 0.14em;
+}
